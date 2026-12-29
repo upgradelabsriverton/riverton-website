@@ -18,6 +18,4 @@ During a session, air chambers inflate and release in a slow wave. They start at
 
 Big Squeeze™ is Upgrade Labs’ name for full-body compression therapy. It runs on the **[Ballancer® Pro system](https://ballancerpro.com/the-product-how-it-works/)**, a technology medical and spa settings have relied on for decades. A session runs about 20 to 30 minutes. You lie down and get suited up in the pants, and the jacket too if you’ve added it. Then you let the compression do the work. Members use it after hard training days and after travel. Some use it regularly to **[support ongoing swelling](/blog/why-your-cellular-health-matters-more-than-you-think/)**. It also works well on its own or paired with another recovery session, like red light therapy or cryotherapy. Whether you’re training for an event, recovering from a trip, or just want to feel less puffy, it’s an easy add to any visit.
 
-*“As a cancer survivor I have some lymphedema, and the Big Squeeze™ helps so much.” (Rachel S, Park City)*
-
 If soreness or swelling is slowing your recovery down, **[ask your Biohacker Technician](/free-first-visit/)** about Big Squeeze™. It might belong in your routine. Worth trying.
