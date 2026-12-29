@@ -1,0 +1,60 @@
+---
+layout: layouts/base.njk
+permalink: /location/
+title: "Location, Hours & Contact"
+page_type: location
+eleventyComputed:
+  description: "Visit [[center_name]] at [[address_one_line]]. Hours, directions, phone and booking."
+---
+{%- set c = site.center -%}
+{%- set extra = collections.all | centerPage(site.slug) -%}
+<article class="page location">
+  {%- set heroTitle = site.name -%}{%- set heroLede = c.tagline | tokens(site) if c.tagline else "" -%}
+  {%- set heroImage = "/media/an-upgrade-labs-staff-member-smiling-while-helping-a-guest-position-pe.jpg" -%}{%- set heroAlt = "A staff member smiling while helping a guest get set up for a recovery session" -%}
+  {%- set heroExtra -%}<p class="hero-actions"><a class="button" href="{{ c.booking_url }}" rel="noopener">Book a visit</a>{% if c.member_app_url %} <a class="button button-outline" href="{{ c.member_app_url }}" rel="noopener">Member login &amp; app</a>{% endif %}</p>
+  <p class="dawn-address">{{ c.address.street }}{% if c.address.unit %}, {{ c.address.unit }}{% endif %}, {{ c.address.city }}, {{ c.address.region }}<br><a href="{{ c.phone | telHref }}">{{ c.phone }}</a></p>{%- endset -%}
+  {% include "partials/page-hero.njk" %}
+  <div class="wrap location-grid">
+    <section aria-labelledby="h-visit" class="card">
+      <h2 id="h-visit">Visit us</h2>
+      <address>
+        {{ c.address.street }}{% if c.address.unit %}, {{ c.address.unit }}{% endif %}<br>
+        {{ c.address.city }}, {{ c.address.region }} {{ c.address.postal_code }}<br>{{ c.address.country }}
+      </address>
+      <p><a href="{{ c.phone | telHref }}">{{ c.phone }}</a><br><a href="mailto:{{ c.email }}">{{ c.email }}</a></p>
+      {%- if c.google_business_url %}<p><a href="{{ c.google_business_url }}" rel="noopener">Directions and reviews on Google</a></p>{% endif %}
+      {%- if c.parking_notes %}<p class="small">{{ c.parking_notes }}</p>{% endif %}
+    </section>
+    <section aria-labelledby="h-hours" class="card">
+      <h2 id="h-hours">Hours</h2>
+      <table class="hours">
+        <caption class="visually-hidden">Opening hours</caption>
+        <tbody>
+        {%- for h in c.hours %}
+          <tr><th scope="row">{{ h.days }}</th><td>{% if h.closed %}Closed{% else %}{{ h.open }} – {{ h.close }}{% endif %}</td></tr>
+        {%- endfor %}
+        </tbody>
+      </table>
+      {%- if c.hours_note %}<p class="small">{{ c.hours_note }}</p>{% endif %}
+    </section>
+    {%- if c.map_embed_url %}
+    <section aria-labelledby="h-map" class="card map-card">
+      <h2 id="h-map" class="visually-hidden">Map</h2>
+      {#- Click-to-load map: keeps the page fast and avoids third-party cookies until the visitor asks. -#}
+      <div class="map-facade" data-src="{{ c.map_embed_url }}">
+        <button type="button" class="button button-ghost">Show map</button>
+        <p class="small"><a href="{{ c.google_business_url or c.map_embed_url }}" rel="noopener">Open in Google Maps</a></p>
+      </div>
+    </section>
+    {%- endif %}
+  </div>
+  <div class="wrap narrow prose">
+    {%- if extra %}{{ extra.content | autoButtons | safe }}{% endif %}
+    <h2>Technologies at this center</h2>
+    <ul class="pill-list">
+      {%- for t in collections.technologies | offered(site) %}<li><a href="{{ t.url }}">{{ t.data.title | tokens(site) }}</a></li>{% endfor %}
+    </ul>
+  </div>
+  {% include "partials/cta.njk" %}
+</article>
+<script type="application/ld+json">{{ site | localBusinessJsonLd | safe }}</script>

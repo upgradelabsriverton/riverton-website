@@ -1,0 +1,201 @@
+# Pages CMS configuration (https://pagescms.org): the visual editor for this website.
+# The owner signs in at app.pagescms.org with GitHub and invites editors by email (Collaborators); editors need no GitHub account.
+# Every Save is a GitHub commit; Cloudflare Pages / Netlify rebuilds the site in 1–2 minutes.
+#
+# merge: true keeps settings that are not shown in these forms (for example the booking IDs,
+# memberships' internal fields, and each page's technical settings). Without it, Pages CMS drops
+# any key it does not know about when it saves a file. Do not remove it.
+settings:
+  content:
+    merge: true
+  # Record each editor's name and email on their saves, so the site's history shows who changed what.
+  commit:
+    identity: user
+
+media:
+  input: media
+  output: /media
+
+content:
+  - name: center
+    label: "My center"
+    description: "Hours, phone, address, booking links, memberships and prices. These appear across the whole site."
+    type: file
+    path: data/centers/riverton.json
+    format: json
+    fields:
+      - { name: display_name, label: "Center name", type: string, description: "Shown in the header, page titles and Google results." }
+      - { name: phone, label: "Phone", type: string, description: "Format it the way you want it shown, e.g. (208) 620-7134." }
+      - { name: email, label: "Email", type: string }
+      - name: address
+        label: "Address"
+        type: object
+        fields:
+          - { name: street, label: "Street", type: string }
+          - { name: unit, label: "Suite / unit", type: string }
+          - { name: city, label: "City", type: string }
+          - { name: region, label: "State / province", type: string }
+          - { name: postal_code, label: "ZIP / postal code", type: string }
+      - name: hours
+        label: "Opening hours"
+        description: "One row per group of days. Switch on Closed for days you are closed."
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{days}: {open} – {close}" } }
+        fields:
+          - { name: days, label: "Days", type: string, description: "e.g. Monday – Friday" }
+          - { name: open, label: "Opens", type: string, description: "e.g. 7:00 AM" }
+          - { name: close, label: "Closes", type: string, description: "e.g. 7:00 PM" }
+          - { name: closed, label: "Closed", type: boolean }
+      - { name: hours_note, label: "Holiday or hours note", type: string, description: "Optional. Shown under your hours, e.g. Closed Dec 25." }
+      - { name: booking_url, label: "Online booking link", type: string, description: "Every Book button on the site goes here. Paste the full link from your booking system (Zenoti, Crunchy Brain or any other), starting with https://. When you change booking systems, update this, the member link, the gift card link, the free first visit link and each membership's buy link." }
+      - { name: free_visit_url, label: "Free first visit link", type: string, description: "Where the Book Your Free Scan buttons go. Until you have your own, this is the Upgrade Labs free-scan form (https://upgradelabs.com/intro-offer/). Leave empty to use your Online booking link." }
+      - { name: member_app_url, label: "Member login / app link", type: string }
+      - { name: gift_card_url, label: "Gift card link", type: string }
+      - name: services_offered
+        label: "Technologies you offer"
+        description: "Only these get a page on your site. Links to the others go to your technologies overview."
+        type: select
+        options:
+          multiple: true
+          values:
+            - { value: ai-adaptive-bike, label: "AI Adaptive Bike" }
+            - { value: ai-movement-trainer, label: "AI Movement Trainer" }
+            - { value: ai-strength-trainer, label: "AI Strength Trainer" }
+            - { value: ammortal, label: "Ammortal" }
+            - { value: backhug, label: "BackHug" }
+            - { value: big-squeeze, label: "Big Squeeze (compression)" }
+            - { value: brain-upgrade-neurofeedback, label: "Brain Upgrade (neurofeedback)" }
+            - { value: cell-amplifier, label: "Cell Amplifier" }
+            - { value: cell-health-analysis, label: "Cell Health Analysis" }
+            - { value: cryotherapy, label: "Cryotherapy" }
+            - { value: metabolic-trainer, label: "Metabolic Trainer" }
+            - { value: nanovi, label: "NanoVi" }
+            - { value: pemf, label: "PEMF" }
+            - { value: powerplate, label: "PowerPlate" }
+            - { value: redcharger, label: "REDcharger (red light)" }
+      - name: memberships
+        label: "Memberships and packages"
+        description: "Shown on the Memberships page. Leave empty to send visitors to your booking system instead."
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{name} · {price}" } }
+        fields:
+          - { name: name, label: "Name", type: string, required: true }
+          - { name: price, label: "Price", type: string, description: "Write it as you want it shown, e.g. $299 / month." }
+          - { name: features, label: "What's included", type: string, list: true }
+          - { name: buy_url, label: "Buy link", type: string, description: "Optional. The link from your booking system that sells this membership. Leave empty for no Buy button on this one; the page always ends with a See memberships and book button." }
+      - name: social
+        label: "Social media links"
+        type: object
+        fields:
+          - { name: facebook, label: "Facebook", type: string }
+          - { name: instagram, label: "Instagram", type: string }
+          - { name: youtube, label: "YouTube", type: string }
+          - { name: tiktok, label: "TikTok", type: string }
+      - { name: google_business_url, label: "Google Business Profile link", type: string }
+      - { name: map_embed_url, label: "Google Maps embed link", type: string, description: "Optional. In Google Maps: Share → Embed a map → copy only the address inside src=\"…\"." }
+      - { name: legal_entity, label: "Legal business name", type: string, description: "Your company's registered name, e.g. CDA Wellness LLC. Used in the footer and legal pages." }
+      - { name: legal_entity_state, label: "State / province where the company is registered", type: string }
+      - { name: legal_address, label: "Legal mailing address", type: string }
+      - { name: policy_effective_date, label: "Legal pages effective date", type: string, description: "e.g. January 1, 2027" }
+      - { name: legal_reviewed, label: "A lawyer has reviewed the legal pages", type: boolean, description: "Switch on after review. This removes the 'template' notice from the legal pages." }
+      - { name: contact_form_action, label: "Contact form address (Formspree)", type: string, description: "Optional. Without it the contact page shows your phone and email only." }
+      - name: tracking
+        label: "Tracking and ads"
+        type: object
+        description: "Optional. Paste only the ID for each tool you use, never a password or key. Leave a box empty to turn that tool off. The privacy policy lists the tools you turn on, and a cookie banner asks visitors first."
+        fields:
+          - name: consent
+            label: "Cookie banner"
+            type: select
+            options: { values: [{ value: ask, label: "Ask visitors first (recommended)" }, { value: notice, label: "Load straight away and let visitors say no" }] }
+            description: "Ask your lawyer which is right for your state. Asking first is the safe choice."
+          - { name: google_analytics_id, label: "Google Analytics ID", type: string, description: "Starts with G-. Google Analytics → Admin → Data streams → your stream." }
+          - { name: google_tag_manager_id, label: "Google Tag Manager ID", type: string, description: "Starts with GTM-. Shown at the top of your Tag Manager workspace." }
+          - { name: google_ads_id, label: "Google Ads conversion ID", type: string, description: "A number (AW- in front is fine). Google Ads → Goals → Conversions → Summary → your conversion → Tag setup → Use Google Tag Manager → Conversion ID." }
+          - { name: google_ads_conversion_label, label: "Google Ads conversion label", type: string, description: "On the same screen, under Conversion label. Counts a booking click or contact message as a conversion." }
+          - { name: meta_pixel_id, label: "Meta Pixel ID (Facebook and Instagram)", type: string, description: "A long number. Meta Events Manager → your dataset (Meta now calls pixels datasets) → Settings." }
+          - { name: tiktok_pixel_id, label: "TikTok Pixel ID", type: string, description: "Capital letters and numbers. TikTok Ads Manager → Tools → Events → Data sources → your pixel." }
+          - { name: microsoft_uet_id, label: "Microsoft Advertising UET tag ID (Bing)", type: string, description: "A number. Microsoft Advertising → Conversions → UET → the Tag ID column." }
+      - { name: zenoti_center_id, label: "Zenoti center ID (only used while you are on Zenoti)", type: string, readonly: true, description: 'Lets the site check that Zenoti links belong to your center. It has no effect once your links point to another booking system.' }
+
+  - name: pages
+    label: "Pages"
+    description: "Home, About, FAQ, Free first visit, Memberships, and your own landing pages. A new page's web address comes from its title, e.g. January Reset becomes /january-reset/."
+    type: collection
+    path: content/pages
+    filename: "{primary}.md"
+    view: { fields: [title, publish], primary: title }
+    fields:
+      - { name: title, label: "Title", type: string, required: true }
+      - { name: lede, label: "Intro line", type: text, description: "Optional. One sentence under the title." }
+      - { name: hero_note, label: "Line under the buttons (home page only)", type: string, description: "Optional. A short fact about the free first visit." }
+      - { name: hero_image, label: "Top photo", type: image, description: "Optional. Shown at the top of the page. A real photo from your center works best." }
+      - { name: hero_image_alt, label: "Top photo description", type: string, description: "Describe the photo in a sentence." }
+      - name: quick_steps
+        label: "Quick steps (free first visit page only)"
+        type: object
+        list: true
+        description: "The numbered steps at the top of the free first visit page."
+        fields:
+          - { name: title, label: "Step", type: string }
+          - { name: text, label: "Details", type: string }
+      - { name: card_title, label: "Booking card heading (free first visit page only)", type: string }
+      - { name: card_points, label: "Booking card checklist (free first visit page only)", type: string, list: true }
+      - { name: card_note, label: "Booking card small print (free first visit page only)", type: string }
+      - { name: about_image, label: "Second photo (home page only)", type: image }
+      - { name: about_image_alt, label: "Second photo description", type: string }
+      - { name: description, label: "Google description", type: text, description: "One or two sentences shown in Google results." }
+      - { name: publish, label: "Published", type: boolean, default: true, description: "Switch off to hide the page." }
+      - { name: body, label: "Text", type: rich-text, description: "Tip: a link on a line of its own is shown as a button." }
+      - { name: slug, label: "URL name", type: string, hidden: true }
+
+  - name: technologies
+    label: "Technologies"
+    description: "Only the technologies switched on under My center → Technologies you offer appear on the site."
+    type: collection
+    path: content/technologies
+    view: { fields: [title, category], primary: title }
+    fields:
+      - { name: title, label: "Title", type: string, required: true }
+      - { name: lede, label: "Intro line", type: string }
+      - { name: description, label: "Short description", type: text, description: "Shown on the technologies overview and in Google results." }
+      - { name: session_time, label: "Session time", type: string, description: "e.g. 20 minutes" }
+      - { name: category, label: "Category", type: select, options: { values: [{ value: performance, label: Performance }, { value: recovery, label: Recovery }, { value: cognitive, label: Cognitive }] } }
+      - { name: image, label: "Photo", type: image }
+      - { name: image_alt, label: "Photo description", type: string, description: "Describe the photo in a sentence. Read aloud to blind visitors and used by Google." }
+      - { name: body, label: "Text", type: rich-text, description: "Tip: a link on a line of its own is shown as a button." }
+      - { name: technology_key, type: string, hidden: true }
+      - { name: slug, type: string, hidden: true }
+
+  - name: blog
+    label: "Blog"
+    type: collection
+    path: content/blog
+    filename: "{primary}.md"
+    view: { fields: [title, date, publish], primary: title, default: { sort: date, order: desc } }
+    fields:
+      - { name: title, label: "Title", type: string, required: true }
+      - { name: date, label: "Date", type: date, required: true }
+      - { name: description, label: "Summary", type: text, description: "One or two sentences for the blog list and Google results." }
+      - { name: publish, label: "Published", type: boolean, default: true }
+      - { name: body, label: "Text", type: rich-text, description: "Tip: a link on a line of its own is shown as a button. Add photos with the image button and always describe them." }
+      - { name: slug, type: string, hidden: true }
+
+  - name: location
+    label: "Location page text"
+    description: "Extra text on your Location & Hours page. Address and hours come from My center."
+    type: file
+    path: content/centers/riverton.md
+    fields:
+      - { name: body, label: "Text", type: rich-text }
+
+  - name: legal
+    label: "Legal pages"
+    description: "Privacy, terms, health disclaimer, accessibility. Have a lawyer review them."
+    type: collection
+    path: content/legal
+    view: { fields: [title], primary: title }
+    fields:
+      - { name: title, label: "Title", type: string, required: true }
+      - { name: body, label: "Text", type: rich-text }
+      - { name: slug, type: string, hidden: true }

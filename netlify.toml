@@ -1,0 +1,9 @@
+# Netlify: set CENTER to your center's file name (data/centers/<CENTER>.json) and SITE_URL to your domain.
+[build]
+  command = "npm run build:site"
+  publish = "dist/site"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # CENTER is not needed: data/handover.json names this center.
+  # SITE_URL = "https://www.your-domain.com"

@@ -1,0 +1,13 @@
+// Cloudflare settings for "npx wrangler deploy" (Workers & Pages → Create an app).
+// The site is plain files built into dist/site; _redirects and _headers in that folder are applied.
+// "name" must match the project name you typed in Cloudflare.
+{
+  "name": "riverton-website",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist/site",
+    "not_found_handling": "404-page"
+  },
+  // Needed by "npx wrangler preview", which Cloudflare runs for branches other than main.
+  "previews": {}
+}

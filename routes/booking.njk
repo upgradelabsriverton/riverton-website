@@ -1,0 +1,14 @@
+---
+layout: layouts/base.njk
+permalink: /booking/
+title: Book a Visit
+page_type: other
+description: "Book your visit to [[center_name]] online or by phone."
+---
+<article class="page">
+  {%- set heroTitle = "Book a visit" -%}
+  {%- set heroLede = "Bookings, memberships and packages are handled in our booking system. Your first visit is free." -%}
+  {%- set heroExtra -%}<p class="hero-actions"><a class="button" href="{{ site.center.booking_url }}" rel="noopener">Open online booking</a> <a class="button button-outline" href="{{ site.center.phone | telHref }}">Call {{ site.center.phone }}</a></p>
+    {%- if site.center.member_app_url %}<p>Already a member? <a href="{{ site.center.member_app_url }}" rel="noopener">Log in or get the app</a>.</p>{% endif %}{%- endset -%}
+  {% include "partials/page-hero.njk" %}
+</article>

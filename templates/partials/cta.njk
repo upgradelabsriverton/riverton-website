@@ -1,0 +1,10 @@
+{%- if cta !== false %}
+<section class="cta-band" aria-labelledby="cta-h">
+  <div class="wrap narrow">
+    <h2 id="cta-h">{{ (cta_heading or "Your first visit is on us") | tokens(site) }}</h2>
+    <p>{{ (cta_text or "Book a free first visit at [[center_name]]: an assessment, a [[tm_cell_health]] and a tour of the technology.") | tokens(site) }}</p>
+    <p><a class="button" href="/start/">Book your free first visit</a>
+       <a class="button button-ghost" href="{{ site.center.phone | telHref }}">Call {{ site.center.phone }}</a></p>
+  </div>
+</section>
+{%- endif %}

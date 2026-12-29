@@ -1,0 +1,34 @@
+---
+layout: layouts/base.njk
+---
+{%- set c = site.center -%}
+<article class="page">
+  {%- set heroTitle = title | tokens(site) -%}{%- set heroLede = lede | tokens(site) if lede else "" -%}
+  {%- set heroImage = hero_image -%}{%- set heroAlt = hero_image_alt -%}{%- set heroActions = true -%}
+  {% include "partials/page-hero.njk" %}
+  {%- if c.memberships.length %}
+  <section class="band">
+    <div class="wrap">
+      <h2>Memberships at {{ site.name }}</h2>
+      <ul class="tiers">
+        {%- for m in c.memberships %}
+        <li>
+          <h3>{{ m.name }}</h3>
+          {%- if m.price %}{%- set pp = m.price | priceSplit %}<p class="tier-price"><span class="tier-amount">{{ pp[0] }}</span>{% if pp[1] %} <span class="tier-term">{{ pp[1] }}</span>{% endif %}</p>{% endif %}
+          {%- if m.features %}<ul>{% for f in m.features %}<li>{{ f | tokens(site) }}</li>{% endfor %}</ul>{% endif %}
+          {%- if m.buy_url %}<p><a class="button" href="{{ m.buy_url }}" rel="noopener">Buy {{ m.name }}</a></p>{% endif %}
+        </li>
+        {%- endfor %}
+      </ul>
+      <p class="small muted">Prices and terms are set by [[center_name]] and may change. Full terms are in the membership agreement.</p>
+      {%- set raw = content | autoButtons -%}
+      {%- if raw | trim and raw.indexOf("<h2") < 0 %}<div class="prose tiers-after">{{ raw | safe }}</div>{% endif %}
+      <p><a class="button button-outline" href="{{ c.booking_url }}" rel="noopener">See memberships and book</a></p>
+    </div>
+  </section>
+  {%- endif %}
+  {%- set raw = content | autoButtons -%}
+  {%- set body = raw | sectionize(title | tokens(site)) if raw.indexOf("<h2") >= 0 or not c.memberships.length else "" -%}
+  {%- if body | trim %}<div class="band-follow">{{ body | safe }}</div>{% endif %}
+  {% include "partials/cta.njk" %}
+</article>

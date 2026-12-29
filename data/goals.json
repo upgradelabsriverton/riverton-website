@@ -1,0 +1,43 @@
+{
+  "_help": "The 'What brings you in?' picker on the home page. Each goal lists technology keys in the order to show them. A center only sees the technologies in its own services_offered list, and a goal with none of them is hidden. Wording describes what people choose a session for; keep it free of medical claims.",
+  "heading": "What brings you in?",
+  "intro": "Pick one. We'll show you where people start at [[center_name]].",
+  "items": [
+    {
+      "id": "recover",
+      "label": "Recovery after workouts",
+      "text": "Compression, cold, light and PEMF sessions people use between training days.",
+      "technologies": ["big-squeeze", "cryotherapy", "redcharger", "pemf", "ammortal", "cell-amplifier"]
+    },
+    {
+      "id": "back",
+      "label": "A tight, stiff back",
+      "text": "Sessions people use to loosen up after desks, long drives and heavy lifting.",
+      "technologies": ["backhug", "pemf", "redcharger", "big-squeeze"]
+    },
+    {
+      "id": "energy",
+      "label": "Low energy",
+      "text": "Short sessions guests pick when they want to feel more awake.",
+      "technologies": ["cryotherapy", "cell-amplifier", "nanovi", "redcharger", "metabolic-trainer"]
+    },
+    {
+      "id": "calm",
+      "label": "Stress and sleep",
+      "text": "Quiet, guided sessions people use to slow down and reset.",
+      "technologies": ["brain-upgrade-neurofeedback", "ammortal", "pemf", "nanovi", "redcharger"]
+    },
+    {
+      "id": "strength",
+      "label": "Strength and fitness",
+      "text": "Workouts that adjust to you, most in 30 minutes or less.",
+      "technologies": ["ai-strength-trainer", "ai-adaptive-bike", "ai-movement-trainer", "powerplate", "metabolic-trainer"]
+    },
+    {
+      "id": "numbers",
+      "label": "Know your numbers",
+      "text": "A body composition scan you can repeat to track progress. It's part of every free first visit.",
+      "technologies": ["cell-health-analysis"]
+    }
+  ]
+}

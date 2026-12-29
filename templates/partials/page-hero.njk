@@ -1,0 +1,19 @@
+{#- Shared hero for inner pages. Set before including: heroTitle, heroLede, heroImage, heroAlt,
+    heroActions (true = free-visit and call buttons), heroMeta (small line above the title, HTML), heroSmall (true = compact), heroNarrow (true = line up with a narrow body column). -#}
+<header class="page-hero dawn{% if heroImage %} has-photo{% endif %}{% if heroSmall %} is-small{% endif %}">
+  <div class="wrap{% if heroNarrow %} narrow{% endif %} dawn-grid">
+    <div class="dawn-copy">
+      {%- if heroMeta %}<p class="post-meta">{{ heroMeta | safe }}</p>{% endif %}
+      <h1>{{ heroTitle }}</h1>
+      {%- if heroLede %}<p class="lede">{{ heroLede | safe }}</p>{% endif %}
+      {%- if heroActions %}
+      <p class="hero-actions"><a class="button" href="/start/">Book your free first visit</a>
+         <a class="button button-outline" href="{{ site.center.phone | telHref }}">Call {{ site.center.phone }}</a></p>
+      {%- endif %}
+      {%- if heroExtra %}{{ heroExtra | safe }}{% endif %}
+    </div>
+    {%- if heroImage %}
+    <div class="dawn-photo"><img src="{{ heroImage }}" alt="{{ heroAlt }}" loading="eager" fetchpriority="high" sizes="(min-width: 900px) 520px, 100vw"></div>
+    {%- endif %}
+  </div>
+</header>

@@ -1,0 +1,20 @@
+---
+permalink: /_redirects
+eleventyExcludeFromCollections: true
+---
+# Redirects inside this center's own site (Netlify and Cloudflare Pages format).
+# Generated from data/redirects.csv rows whose new_path belongs to this site.
+{%- for r in redirectsLocal %}
+{{ r.from }} {{ r.to }} 301
+{%- endfor %}
+
+# Every "Book" button links to /book/; send it straight to this center's booking system.
+{%- if site.center.booking_url %}
+/book/ {{ site.center.booking_url }} 302
+{%- endif %}
+
+# Free-scan buttons link to /start/: the free first visit link, else the booking link.
+{%- set startTo = site.center.free_visit_url or site.center.booking_url %}
+{%- if startTo %}
+/start/ {{ startTo }} 302
+{%- endif %}

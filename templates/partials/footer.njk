@@ -1,0 +1,32 @@
+{%- set c = site.center -%}
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <section aria-labelledby="f-visit">
+      <h2 id="f-visit" class="footer-h">{{ site.name }}</h2>
+      <address>
+        {{ c.address.street }}<br>{{ c.address.city }}, {{ c.address.region }} {{ c.address.postal_code }}<br>
+        <a href="{{ c.phone | telHref }}">{{ c.phone }}</a><br>
+        <a href="mailto:{{ c.email }}">{{ c.email }}</a>
+      </address>
+      <p><a href="/location/">Hours &amp; directions</a></p>
+    </section>
+    {%- for col in navigation.footer %}
+    <section aria-labelledby="f-{{ loop.index }}">
+      <h2 id="f-{{ loop.index }}" class="footer-h">{{ col.heading }}</h2>
+      <ul>
+        {%- for l in col.links %}
+        <li><a href="{{ c.booking_url if l.url == '@booking' else (c.gift_card_url if l.url == '@gift_cards' else l.url) }}">{{ l.label | tokens(site) }}</a></li>
+        {%- endfor %}
+      </ul>
+    </section>
+    {%- endfor %}
+  </div>
+  <div class="wrap footer-base">
+    <ul class="social" aria-label="Social media">
+      {%- for name, url in c.social %}{% if url %}<li><a href="{{ url }}" rel="noopener">{{ name | capitalize }}</a></li>{% endif %}{% endfor %}
+      {%- if c.google_business_url %}<li><a href="{{ c.google_business_url }}" rel="noopener">Google reviews</a></li>{% endif %}
+    </ul>
+    <p class="disclaimer">Our services support general wellness. They are not medical treatment and are not intended to diagnose, treat, cure or prevent any disease. <a href="/health-disclaimer/">Health disclaimer</a>.</p>
+    <p class="legal">{{ site.brand.legal_footer }}{% if site.tracking.on %} <button type="button" class="link-button" data-consent-open hidden>Cookie settings</button>{% endif %}</p>
+  </div>
+</footer>

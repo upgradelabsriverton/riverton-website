@@ -1,0 +1,71 @@
+{
+  "_help": "Brand modes. Franchisees keep the rights to the Upgrade Labs name and marks (decision of 2026-12-02), so 'branded' is the default. 'unbranded' remains available for any center that chooses to rebrand. Content writes [[token]] and this file decides what each token says.",
+  "modes": {
+    "branded": {
+      "logo": "/media/brand/logo-branded.svg",
+      "logo_alt": "Upgrade Labs",
+      "logo_is_text": false,
+      "colors": {
+        "primary": "{purple}",
+        "accent": "{gold}",
+        "accent_contrast": "{purple}",
+        "link": "{purple}",
+        "surface": "{site-surface}",
+        "surface_alt": "{site-surface-alt}",
+        "text": "{grey-deep}",
+        "muted": "{site-grey-medium}",
+        "tint": "{purple-100}",
+        "tint_strong": "{purple-700}",
+        "glow": "{gold-100}",
+        "glow_soft": "{gold-50}"
+      },
+      "legal_footer": "[[center_name]] is independently owned and operated by [[legal_entity]]. Equipment names are trademarks of their respective owners.",
+      "terms": {
+        "brand_name": "Upgrade Labs",
+        "brand_descriptor": "Human Upgrade™ Center",
+        "tm_ai_bike": "AI Adaptive Bike™",
+        "tm_ai_movement": "AI Movement Trainer™",
+        "tm_ai_strength": "AI Strength Trainer™",
+        "tm_metabolic": "Metabolic Trainer™",
+        "tm_big_squeeze": "Big Squeeze™",
+        "tm_cell_amplifier": "Cell Amplifier™",
+        "tm_redcharger": "REDcharger™",
+        "tm_brain_upgrade": "Brain Upgrade™",
+        "tm_cell_health": "Cell Health Analysis™",
+        "staff_title": "Biohacker Technician",
+        "tm_cheat_machine": "Cheat Machine™"
+      }
+    },
+    "unbranded": {
+      "logo_alt": "",
+      "logo_is_text": true,
+      "colors": {
+        "primary": "#1f3a3d",
+        "accent": "#f0b54a",
+        "accent_contrast": "#1f3a3d",
+        "link": "#2f6f6a",
+        "surface": "#f1f5f4",
+        "surface_alt": "#d9e4e1",
+        "text": "#1c2b2d",
+        "muted": "#4a5a5c"
+      },
+      "legal_footer": "© [[year]] [[legal_entity]]. All rights reserved. Equipment names are trademarks of their respective owners.",
+      "terms": {
+        "brand_name": "",
+        "brand_descriptor": "Recovery & Performance Center",
+        "tm_ai_bike": "AI Exercise Bike",
+        "tm_ai_movement": "AI Movement Training",
+        "tm_ai_strength": "AI Strength Training",
+        "tm_metabolic": "Oxygen Training",
+        "tm_big_squeeze": "Compression Therapy",
+        "tm_cell_amplifier": "Cell Amplifier",
+        "tm_redcharger": "Red Light Therapy Bed",
+        "tm_brain_upgrade": "Neurofeedback",
+        "tm_cell_health": "Body Composition Scan",
+        "staff_title": "Wellness Technician",
+        "tm_cheat_machine": "Adaptive Strength Machine"
+      }
+    }
+  },
+  "_colors_help": "Branded colours name a colour from data/design-tokens.json in braces, e.g. {purple}, so each brand colour is stored only there. Unbranded colours are written as codes: they are not the Upgrade Labs brand."
+}

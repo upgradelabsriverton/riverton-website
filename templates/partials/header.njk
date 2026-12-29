@@ -1,0 +1,35 @@
+{%- macro href(u) -%}{{ site.center.booking_url if u == "@booking" else u }}{%- endmacro -%}
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="logo" href="/" aria-label="{{ site.name }} home">
+      {%- if site.brand.logo_is_text -%}
+        <span class="wordmark">{{ site.name }}</span>
+      {%- else -%}
+        <img src="{{ site.brand.logo }}" alt="{{ site.brand.logo_alt }}" width="180" height="20" eleventy:ignore>
+        <span class="logo-location">{{ site.center.short_location }}</span>
+      {%- endif -%}
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+        {%- for item in navigation.header %}
+        <li{% if item.children or item.auto == "technologies" %} class="has-sub"{% endif %}>
+          <a href="{{ href(item.url) }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.label | tokens(site) }}</a>
+          {%- if item.auto == "technologies" %}
+          <ul class="sub">
+            {%- for t in collections.technologies | offered(site) %}
+            <li><a href="{{ t.url }}">{{ t.data.title | tokens(site) }}</a></li>
+            {%- endfor %}
+          </ul>
+          {%- elif item.children %}
+          <ul class="sub">
+            {%- for ch in item.children %}<li><a href="{{ href(ch.url) }}">{{ ch.label | tokens(site) }}</a></li>{% endfor %}
+          </ul>
+          {%- endif %}
+        </li>
+        {%- endfor %}
+      </ul>
+      <a class="button button-nav" href="/start/">Free first visit</a>
+    </nav>
+  </div>
+</header>

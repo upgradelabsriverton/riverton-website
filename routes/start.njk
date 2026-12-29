@@ -1,0 +1,11 @@
+---
+permalink: /start/
+eleventyExcludeFromCollections: true
+---
+{#- Stable "free first visit" address. The free-scan buttons link to /start/, which goes to the
+    center's Free first visit link, else its booking link, else the booking page (phone number). -#}
+{%- set target = site.center.free_visit_url or site.center.booking_url or "/booking/" -%}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url={{ target }}">
+<title>Opening free first visit booking…</title><link rel="canonical" href="{{ target }}"></head>
+<body><p><a href="{{ target }}">Book your free first visit</a></p></body></html>

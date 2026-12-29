@@ -1,0 +1,15 @@
+---
+layout: layouts/base.njk
+---
+<article class="page technology">
+  {%- set heroTitle = title | tokens(site) -%}{%- set heroLede = lede | tokens(site) if lede else "" -%}
+  {%- set heroImage = image -%}{%- set heroAlt = image_alt -%}
+  {%- set heroMeta -%}{% if session_time %}<span class="tech-time"><span class="tech-pill">{{ session_time }}</span> per session</span>{% endif %}{%- endset -%}
+  {%- set heroExtra -%}<p class="hero-actions"><a class="button" href="/start/">Try it on your free first visit</a>
+     <a class="button button-outline" href="/book/">Book a session</a></p>{%- endset -%}
+  {% include "partials/page-hero.njk" %}
+  {%- set body = content | dropLeadImage if image else content -%}
+  {{ body | autoButtons | sectionize(title | tokens(site)) | safe }}
+  <div class="wrap tech-disclaimer"><p class="small muted">Results vary. These services are not medical treatment. See our <a href="/health-disclaimer/">health disclaimer</a>.</p></div>
+  {% include "partials/cta.njk" %}
+</article>

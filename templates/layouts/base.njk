@@ -1,0 +1,63 @@
+{%- set c = site.center -%}
+{%- if page.url == "/" -%}{%- set pageTitle = site.name + " | " + site.tokens.brand_descriptor + " in " + site.center.short_location -%}
+{%- elif seo_title -%}{%- set pageTitle = seo_title | tokens(site) -%}
+{%- else -%}{%- set pageTitle = (title | tokens(site)) + " | " + site.name -%}{%- endif -%}
+{%- set pageDesc = (description or site.center.seo_description or "") | tokens(site) -%}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ pageTitle }}</title>
+  {%- if pageDesc %}<meta name="description" content="{{ pageDesc }}">{% endif %}
+  <link rel="canonical" href="{{ page.url | absolute(site.url + '/') }}">
+  {%- if noindex %}<meta name="robots" content="noindex">{% endif %}
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ pageTitle }}">
+  {%- if pageDesc %}<meta property="og:description" content="{{ pageDesc }}">{% endif %}
+  <meta property="og:url" content="{{ page.url | absolute(site.url + '/') }}">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta name="theme-color" content="{{ site.brand.colors.primary }}">
+  <link rel="icon" href="/media/brand/favicon-{{ site.mode }}.svg" type="image/svg+xml">
+  <style>
+    :root {
+      {#- Brand values from data/design-tokens.json (the Upgrade Labs Design System). #}
+      {%- for v in site.designVars %}
+      {{ v[0] }}: {{ v[1] | safe }};
+      {%- endfor %}
+      --c-primary: {{ site.brand.colors.primary }};
+      --c-accent: {{ site.brand.colors.accent }};
+      --c-accent-contrast: {{ site.brand.colors.accent_contrast }};
+      --c-link: {{ site.brand.colors.link or site.brand.colors.primary }};
+      --c-surface: {{ site.brand.colors.surface }};
+      --c-surface-alt: {{ site.brand.colors.surface_alt }};
+      --c-text: {{ site.brand.colors.text }};
+      --c-muted: {{ site.brand.colors.muted }};
+      {#- Gradient tints: the brand's approved tints where given, otherwise derived from the surface and accent colors. #}
+      --c-tint: {{ site.brand.colors.tint or site.brand.colors.surface_alt }};
+      --c-tint-strong: {{ site.brand.colors.tint_strong or site.brand.colors.primary }};
+      --c-glow: {{ site.brand.colors.glow or "color-mix(in srgb, var(--c-accent) 22%, var(--ul-white))" | safe }};
+      --c-glow-soft: {{ site.brand.colors.glow_soft or "color-mix(in srgb, var(--c-accent) 6%, var(--ul-white))" | safe }};
+    }
+  </style>
+  <link rel="preload" href="/assets/fonts/montserrat/latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/tasa-explorer/latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css?v={{ '/assets/site.css' | assetVersion }}">
+  {%- if site.tracking.on %}
+  {#- Tracking tags load only when THIS center adds its own IDs, and only after the visitor agrees (src/assets/tracking.js). -#}
+  {%- set bookLinks = [site.center.booking_url, site.center.free_visit_url, site.center.gift_card_url] -%}
+  {%- for m in site.center.memberships or [] %}{% set bookLinks = (bookLinks.push(m.buy_url), bookLinks) %}{% endfor %}
+  <script id="tracking-config" type="application/json">{{ {"consent": site.tracking.consent, "ids": site.tracking.ids, "booking": bookLinks} | dump | replace("<", "\\u003c") | safe }}</script>
+  <script src="/assets/tracking.js?v={{ '/assets/tracking.js' | assetVersion }}" defer></script>
+  {%- endif %}
+</head>
+<body class="mode-{{ site.mode }} type-{{ page_type or 'page' }}">
+  <a class="skip" href="#main">Skip to content</a>
+  {% include "partials/header.njk" %}
+  <main id="main">
+    {{ content | safe }}
+  </main>
+  {% include "partials/footer.njk" %}
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>

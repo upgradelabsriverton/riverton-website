@@ -1,0 +1,13 @@
+---
+permalink: /book/
+eleventyExcludeFromCollections: true
+---
+{#- Stable booking address. Every "Book" button in page text links to /book/, so changing the
+    booking link once in the center settings updates every button, whichever booking system the
+    center uses. The host redirects /book/ instantly (see _redirects); this page is the fallback.
+    With no booking link set it opens the booking page (phone number). -#}
+{%- set target = site.center.booking_url or "/booking/" -%}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url={{ target }}">
+<title>Opening online booking…</title><link rel="canonical" href="{{ target }}"></head>
+<body><p><a href="{{ target }}">Open online booking</a></p></body></html>

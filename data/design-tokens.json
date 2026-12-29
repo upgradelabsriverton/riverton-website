@@ -1,0 +1,63 @@
+{
+  "_help": "The Upgrade Labs brand values the website is allowed to use: colours, fonts, sizes, spacing, corners and shadows. Every one becomes a CSS variable named --ul-<group>-<name> (colours: --ul-<name>). The site's styles may only use these variables; the build stops if a colour code or font name is typed into the CSS directly. Change a value here and it changes everywhere. Values under 'site' are ones the website uses today that the design system does not have yet; they are listed so nothing is hidden, and should be reviewed when the site is redesigned.",
+  "source": {
+    "design_system": "Upgrade Labs Design System (Claude artifact, exported from Claude Design on 2026-12-16)",
+    "brand_book": "Franchise Friendly Brand Book 2025"
+  },
+  "color": {
+    "purple": "#221551",
+    "gold": "#FFA400",
+    "grey-deep": "#2B2B2B",
+    "black": "#000000",
+    "white": "#FFFFFF",
+    "purple-700": "#3A2A94",
+    "purple-600": "#4B36C1",
+    "purple-400": "#7160D2",
+    "purple-100": "#D6D2F2",
+    "gold-400": "#FFBF49",
+    "gold-300": "#FFD280",
+    "gold-100": "#FFECC8",
+    "gold-50": "#FFF9ED",
+    "night": "#07021F",
+    "violet": "#8A52C2",
+    "ember": "#E0803A",
+    "haze": "#D6E0FF",
+    "lavender": "#A9B4FF",
+    "grey-600": "#5A5A66",
+    "grey-300": "#C9C8D3",
+    "grey-100": "#F1F0F5",
+    "success": "#2E8B57",
+    "danger": "#C7362F"
+  },
+  "font": {
+    "display": {
+      "family": "Montserrat",
+      "fallback": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+      "use": "Headlines, buttons, navigation"
+    },
+    "body": {
+      "family": "TASA Explorer",
+      "fallback": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+      "use": "Paragraphs, captions"
+    }
+  },
+  "weight": { "light": "300", "regular": "400", "medium": "500", "semibold": "600", "bold": "700", "black": "800" },
+  "size": { "hero": "72px", "h1": "48px", "h2": "36px", "h3": "26px", "h4": "20px", "lead": "20px", "body": "16px", "small": "14px", "caption": "12px" },
+  "line": { "tight": "1.08", "snug": "1.2", "body": "1.5" },
+  "space": { "1": "4px", "2": "8px", "3": "12px", "4": "16px", "5": "20px", "6": "24px", "8": "32px", "10": "40px", "12": "48px", "16": "64px", "20": "80px", "24": "96px" },
+  "radius": { "none": "0", "xs": "2px", "sm": "4px", "pill": "999px" },
+  "shadow": { "float": "0 12px 32px rgba(7, 2, 31, .22)", "pop": "0 4px 12px rgba(7, 2, 31, .16)" },
+  "site": {
+    "_help": "Used by the website today but not in the design system. Review these in the redesign: the design system's corners are square (0 to 4px), its headlines lighter, its secondary grey is grey-600.",
+    "color": {
+      "grey-medium": "#63676B",
+      "surface": "#F4F1FB",
+      "surface-alt": "#E2DBF2",
+      "shadow": "#140C32",
+      "note-bg": "#FFF6D6",
+      "note-border": "#E0C35A",
+      "note-text": "#4A3B00"
+    },
+    "radius": { "card": "22px", "card-sm": "12px", "control": "10px", "note": "8px" }
+  }
+}

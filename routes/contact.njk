@@ -1,0 +1,30 @@
+---
+layout: layouts/base.njk
+permalink: /contact/
+title: Contact
+page_type: other
+description: "Contact [[center_name]]: phone, email, address and a message form."
+---
+{%- set c = site.center -%}
+<article class="page">
+  {%- set heroTitle = "Contact us" -%}{%- set heroSmall = true -%}
+  {%- set heroLede -%}Call <a href="{{ c.phone | telHref }}">{{ c.phone }}</a>, email <a href="mailto:{{ c.email }}">{{ c.email }}</a>, or send a message below.{%- endset -%}
+  {% include "partials/page-hero.njk" %}
+  <div class="wrap narrow prose">
+    {%- if c.contact_form_action %}
+    <form class="contact-form" action="{{ c.contact_form_action }}" method="POST">
+      <p><label for="cf-name">Name</label><input id="cf-name" name="name" autocomplete="name" required></p>
+      <p><label for="cf-email">Email</label><input id="cf-email" name="email" type="email" autocomplete="email" required></p>
+      <p><label for="cf-phone">Phone (optional)</label><input id="cf-phone" name="phone" type="tel" autocomplete="tel"></p>
+      <p><label for="cf-msg">Message</label><textarea id="cf-msg" name="message" rows="5" required></textarea></p>
+      <p class="consent"><input type="checkbox" id="cf-sms" name="sms_marketing_consent" value="yes"> <label for="cf-sms">Text me offers and updates from [[center_name]]. Optional, you can send your message without this. Message frequency varies. Message and data rates may apply. Reply STOP to unsubscribe, HELP for help.</label></p>
+      <p class="consent"><input type="checkbox" id="cf-terms" name="terms_agreed" value="yes" required> <label for="cf-terms">I have read and agree to the <a href="/terms-of-service/">Terms of Service</a> and <a href="/privacy-policy/">Privacy Policy</a>.</label></p>
+      <p class="small">We use your details to reply to your message. Marketing texts are optional and are only sent if you tick the box above. Consent is not a condition of purchase.</p>
+      <p><button class="button" type="submit">Send message</button></p>
+    </form>
+    {%- else %}
+    <p class="template-note" role="note">The message form is turned off. Add a form endpoint as <code>contact_form_action</code> in this center's file to turn it on (see docs/HANDOVER.md).</p>
+    {%- endif %}
+    <p><a href="/location/">Address, hours and directions →</a></p>
+  </div>
+</article>

@@ -1,0 +1,187 @@
+{
+  "slug": "riverton",
+  "brand_mode": "branded",
+  "display_name": "Upgrade Labs Riverton",
+  "unbranded_name": "Riverton Recovery & Performance",
+  "short_location": "Riverton, UT",
+  "tagline": "Your wellness just got an upgrade. Tech-powered recovery, energy and performance built for real life, not wasted time.",
+  "legal_entity": "",
+  "legal_entity_state": "",
+  "legal_address": "",
+  "legal_reviewed": false,
+  "policy_effective_date": "",
+  "site_url": "https://riverton.example.com",
+  "address": {
+    "street": "4594 W Patridge Hill Lane",
+    "unit": "Suite B-170",
+    "city": "Riverton",
+    "region": "UT",
+    "postal_code": "84096",
+    "country": "United States",
+    "country_code": "US"
+  },
+  "phone": "(385) 444-2901",
+  "email": "riverton@center.upgradelabs.com",
+  "hours": [
+    {
+      "days": "Monday – Friday",
+      "open": "6:00 AM",
+      "close": "7:00 PM"
+    },
+    {
+      "days": "Saturday",
+      "open": "8:00 AM",
+      "close": "2:00 PM"
+    },
+    {
+      "days": "Sunday",
+      "open": "10:00 AM",
+      "close": "2:00 PM"
+    }
+  ],
+  "hours_note": "",
+  "schema_opening_hours": [
+    "Mo-Fr 06:00-19:00",
+    "Sa 08:00-14:00",
+    "Su 10:00-14:00"
+  ],
+  "booking_url": "https://upgradelabs.zenoti.com/webstoreNew/services/c494ccd6-b08a-40cf-9c15-1cbd0c9d1d3f",
+  "free_visit_url": "https://upgradelabs.com/intro-offer/?location=riverton",
+  "member_app_url": "https://upgradelabs.zenoti.com/webstoreNew/services/c494ccd6-b08a-40cf-9c15-1cbd0c9d1d3f",
+  "gift_card_url": "",
+  "contact_form_action": "https://formspree.io/f/xwlbyqkp",
+  "social": {
+    "facebook": "",
+    "instagram": "https://www.instagram.com/upgradelabsriverton/",
+    "youtube": "",
+    "tiktok": ""
+  },
+  "google_business_url": "https://maps.app.goo.gl/DtAjaQT6QWAiRBJE7",
+  "map_embed_url": "https://www.google.com/maps?q=4594+W+Patridge+Hill+Lane+Suite+B-170+Riverton+UT+84096&output=embed",
+  "services_offered": [
+    "cell-amplifier",
+    "backhug",
+    "powerplate",
+    "ai-adaptive-bike",
+    "brain-upgrade-neurofeedback",
+    "ai-movement-trainer",
+    "metabolic-trainer",
+    "big-squeeze",
+    "redcharger",
+    "cryotherapy",
+    "ai-strength-trainer",
+    "nanovi",
+    "pemf",
+    "cell-health-analysis"
+  ],
+  "memberships": [
+    {
+      "name": "Unlimited",
+      "price": "$249 per month",
+      "features": [
+        "Unlimited credits",
+        "Access to core technologies",
+        "2 buddy passes per month",
+        "Product discounts"
+      ],
+      "buy_url": "https://upgradelabs.zenoti.com/webstoreNew/sales/membership/c494ccd6-b08a-40cf-9c15-1cbd0c9d1d3f"
+    },
+    {
+      "name": "Amplify",
+      "price": "$269 per month · 36 credits",
+      "features": [
+        "Access to core technologies",
+        "Share with up to 2 household members",
+        "2 buddy passes per month",
+        "Product discounts"
+      ],
+      "buy_url": "https://upgradelabs.zenoti.com/webstoreNew/sales/membership/c494ccd6-b08a-40cf-9c15-1cbd0c9d1d3f"
+    },
+    {
+      "name": "Superhuman",
+      "price": "$399 per month · Unlimited",
+      "features": [
+        "Access to core technologies",
+        "Share with up to 3 household members",
+        "2 buddy passes per month",
+        "Product discounts"
+      ],
+      "buy_url": "https://upgradelabs.zenoti.com/webstoreNew/sales/membership/c494ccd6-b08a-40cf-9c15-1cbd0c9d1d3f"
+    },
+    {
+      "name": "8 Upgrades",
+      "price": "$150",
+      "features": [
+        "8 credits",
+        "Great for consistent visits",
+        "Redeem toward any technology",
+        "Never expires"
+      ],
+      "buy_url": "https://upgradelabs.zenoti.com/webstoreNew/sales/seriespackage/c494ccd6-b08a-40cf-9c15-1cbd0c9d1d3f"
+    },
+    {
+      "name": "Day Pass",
+      "price": "$95",
+      "features": [
+        "3 services in one visit",
+        "Great for experiencing the system in one session",
+        "Expires on the day of first use"
+      ],
+      "buy_url": "https://upgradelabs.zenoti.com/webstoreNew/sales/seriespackage/c494ccd6-b08a-40cf-9c15-1cbd0c9d1d3f"
+    },
+    {
+      "name": "Flex 90",
+      "price": "$220",
+      "features": [
+        "30 services",
+        "Expires after 90 days",
+        "Can be shared"
+      ],
+      "buy_url": "https://upgradelabs.zenoti.com/webstoreNew/sales/seriespackage/c494ccd6-b08a-40cf-9c15-1cbd0c9d1d3f"
+    },
+    {
+      "name": "Flex 180",
+      "price": "$444",
+      "features": [
+        "72 services",
+        "Expires after 180 days",
+        "Can be shared"
+      ],
+      "buy_url": "https://upgradelabs.zenoti.com/webstoreNew/sales/seriespackage/c494ccd6-b08a-40cf-9c15-1cbd0c9d1d3f"
+    },
+    {
+      "name": "Military & First Responder Discount",
+      "price": "15% off",
+      "features": [
+        "15% off any membership, every month",
+        "For active military, veterans and first responders",
+        "Valid ID or proof of service required"
+      ],
+      "buy_url": ""
+    }
+  ],
+  "show_testimonials": false,
+  "hidden_posts": [
+    "back-pain-and-fatigue-relief-in-park-city-upgrade-labs-biohacking",
+    "biohacking-park-city-utah",
+    "performance-fat-loss-recovery-park-city-utah",
+    "unlock-longevity-how-red-light-therapy-cryotherapy-lymphatic-support-at-upgrade-labs-park-city-enhance-your-healthspan"
+  ],
+  "tracking": {
+    "consent": "ask",
+    "google_analytics_id": "",
+    "google_tag_manager_id": "",
+    "google_ads_id": "",
+    "google_ads_conversion_label": "",
+    "meta_pixel_id": "",
+    "tiktok_pixel_id": "",
+    "microsoft_uet_id": ""
+  },
+  "unbranded": {
+    "logo": "",
+    "colors": {}
+  },
+  "seo_description": "Recovery and performance center in Riverton, Utah: cryotherapy, red light, compression, PEMF and AI fitness. First visit free.",
+  "parking_notes": "",
+  "zenoti_center_id": "c494ccd6-b08a-40cf-9c15-1cbd0c9d1d3f"
+}

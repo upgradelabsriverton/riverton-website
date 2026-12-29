@@ -1,0 +1,13 @@
+---
+layout: layouts/base.njk
+---
+<article class="page post">
+  {%- set heroTitle = title | tokens(site) -%}{%- set heroSmall = true -%}{%- set heroNarrow = true -%}{%- set heroImage = image -%}{%- set heroAlt = image_alt -%}
+  {%- set heroMeta -%}<a href="/blog/">Blog</a>{% if date %} · <time datetime="{{ date | dateIso }}">{{ date | dateHuman }}</time>{% endif %}{%- endset -%}
+  {% include "partials/page-hero.njk" %}
+  <div class="wrap narrow prose">
+    {{ content | autoButtons | safe }}
+    <p class="small muted">This article is general information, not medical advice. See our <a href="/health-disclaimer/">health disclaimer</a>.</p>
+  </div>
+  {% include "partials/cta.njk" %}
+</article>

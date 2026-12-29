@@ -1,0 +1,21 @@
+---
+layout: layouts/base.njk
+permalink: /blog/
+title: Blog
+page_type: blog
+description: "Articles on recovery, performance and wellness from [[center_name]]."
+---
+<article class="page">
+  {%- set heroTitle = "Blog" -%}{%- set heroSmall = true -%}{%- set heroNarrow = true -%}{%- set heroLede = "Recovery, training and biohacking, explained by the team at " + site.name + "." -%}
+  {% include "partials/page-hero.njk" %}
+  <div class="wrap narrow">
+    <ul class="post-list">
+      {%- for p in collections.blog %}
+      <li><h2><a href="{{ p.url }}">{{ p.data.title | tokens(site) }}</a></h2>
+        <p class="small muted"><time datetime="{{ p.date | dateIso }}">{{ p.date | dateHuman }}</time></p>
+        {%- if p.data.description %}<p>{{ p.data.description | tokens(site) }}</p>{% endif %}</li>
+      {%- else %}<li>No posts yet.</li>
+      {%- endfor %}
+    </ul>
+  </div>
+</article>

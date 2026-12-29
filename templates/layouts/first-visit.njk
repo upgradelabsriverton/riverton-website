@@ -1,0 +1,38 @@
+---
+layout: layouts/base.njk
+---
+{#- Free first visit landing page. Hero: steps on the left, booking card on the right. -#}
+<article class="page first-visit">
+  <header class="page-hero dawn fv-hero">
+    <div class="wrap fv-grid">
+      <div class="dawn-copy">
+        <h1>{{ title | tokens(site) }}</h1>
+        {%- if lede %}<p class="lede">{{ lede | tokens(site) }}</p>{% endif %}
+        {%- if quick_steps and quick_steps.length %}
+        <ol class="fv-steps">
+          {%- for s in quick_steps %}
+          <li><strong>{{ s.title | tokens(site) }}</strong><span>{{ s.text | tokens(site) }}</span></li>
+          {%- endfor %}
+        </ol>
+        {%- endif %}
+      </div>
+      <aside class="fv-card" aria-labelledby="fv-card-title">
+        {%- if hero_image %}<img class="fv-card-photo" src="{{ hero_image }}" alt="{{ hero_image_alt }}" loading="eager" fetchpriority="high" sizes="(min-width: 900px) 420px, 100vw">{% endif %}
+        <div class="fv-card-body">
+          <h2 id="fv-card-title">{{ (card_title or "Book your free first visit") | tokens(site) }}</h2>
+          <p class="fv-card-where">{{ site.name }}<br>{{ site.center.address.street }}, {{ site.center.address.city }}</p>
+          {%- if card_points and card_points.length %}
+          <ul class="fv-checks">
+            {%- for p in card_points %}<li>{{ p | tokens(site) }}</li>{% endfor %}
+          </ul>
+          {%- endif %}
+          <p class="fv-card-actions"><a class="button" href="/start/">Book your free visit</a>
+            <a class="fv-call" href="{{ site.center.phone | telHref }}">or call {{ site.center.phone }}</a></p>
+          {%- if card_note %}<p class="fv-card-note">{{ card_note | tokens(site) }}</p>{% endif %}
+        </div>
+      </aside>
+    </div>
+  </header>
+  {{ content | autoButtons | sectionize(title | tokens(site)) | safe }}
+  {% include "partials/cta.njk" %}
+</article>

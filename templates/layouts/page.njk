@@ -1,0 +1,12 @@
+---
+layout: layouts/base.njk
+---
+<article class="page">
+  {%- if not hide_title %}
+  {%- set heroTitle = title | tokens(site) -%}{%- set heroLede = lede | tokens(site) if lede else "" -%}
+  {%- set heroImage = hero_image -%}{%- set heroAlt = hero_image_alt -%}{%- set heroActions = hero_actions !== false -%}
+  {% include "partials/page-hero.njk" %}
+  {%- endif %}
+  {{ content | autoButtons | sectionize(title | tokens(site)) | safe }}
+  {% include "partials/cta.njk" %}
+</article>

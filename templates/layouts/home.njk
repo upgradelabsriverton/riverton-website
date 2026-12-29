@@ -1,0 +1,153 @@
+---
+layout: layouts/base.njk
+cta_heading: "Your Upgrade Starts Now"
+---
+{%- set c = site.center -%}
+{%- set techs = collections.technologies | offered(site) -%}
+<section class="home-hero{% if hero_image %} has-photo{% endif %}">
+  {%- if hero_image %}
+  <div class="hero-photo">
+    <img src="{{ hero_image }}" alt="{{ hero_image_alt }}" loading="eager" fetchpriority="high" sizes="100vw">
+  </div>
+  {%- endif %}
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <h1>{{ hero_heading | tokens(site) }}</h1>
+      <p class="hero-lede">{{ hero_lede | tokens(site) }}</p>
+      <p class="hero-actions"><a class="button" href="/start/">Book your free first visit</a>
+         <a class="button button-ghost" href="{{ c.phone | telHref }}">Call {{ c.phone }}</a></p>
+      {%- if hero_note %}<p class="hero-note">{{ hero_note | tokens(site) }}</p>{% endif %}
+    </div>
+    <p class="hero-where"><a href="/location/">{{ c.address.street }}{% if c.address.unit %}, {{ c.address.unit }}{% endif %} · {{ c.address.city }}, {{ c.address.region }}</a></p>
+  </div>
+</section>
+
+{%- set shownGoals = goals.items | goalsWith(techs) -%}
+{%- if shownGoals.length %}
+<section class="section goals" aria-labelledby="h-goals">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="h-goals">{{ goals.heading | tokens(site) }}</h2>
+      <p class="lede">{{ goals.intro | tokens(site) }}</p>
+    </div>
+    <div class="goal-picker">
+      {%- for g in shownGoals %}
+      <input type="radio" name="goal" id="goal-{{ g.id }}" class="goal-input visually-hidden"{% if loop.first %} checked{% endif %}>
+      {%- endfor %}
+      <div class="goal-chips" role="group" aria-label="Goals">
+        {%- for g in shownGoals %}<label for="goal-{{ g.id }}" class="goal-chip" data-goal="{{ g.id }}">{{ g.label | tokens(site) }}</label>{% endfor %}
+      </div>
+      {%- for g in shownGoals %}
+      <div class="goal-panel" data-goal="{{ g.id }}">
+        <div class="goal-panel-head">
+          <h3>{{ g.label | tokens(site) }}</h3>
+          <p>{{ g.text | tokens(site) }}</p>
+          <p><a class="button" href="/start/">Try it on your free first visit</a></p>
+        </div>
+        <ul class="goal-techs">
+          {%- for t in techs | goalTechs(g.technologies, 4) %}
+          <li class="photo-tile">
+            {%- if t.data.image %}<img src="{{ t.data.image }}" alt="" sizes="(min-width: 1100px) 300px, (min-width: 700px) 45vw, 90vw">{% endif %}
+            <div class="tile-body">
+              {%- if t.data.session_time %}<span class="tile-time">{{ t.data.session_time }}</span>{% endif %}
+              <h4><a href="{{ t.url }}">{{ t.data.title | tokens(site) }}</a></h4>
+            </div>
+          </li>
+          {%- endfor %}
+        </ul>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+<section class="section section-dark" aria-labelledby="h-first">
+  <div class="wrap split">
+    <div class="split-lead">
+      <h2 id="h-first">{{ first_visit_heading | tokens(site) }}</h2>
+      <p class="lede">{{ first_visit_intro | tokens(site) }}</p>
+      <p><a class="button" href="/start/">Book your free first visit</a></p>
+    </div>
+    <ol class="steps">
+      {%- for s in first_visit_steps %}<li><h3>{{ s.title | tokens(site) }}</h3><p>{{ s.text | tokens(site) }}</p></li>{% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="h-intro">
+  <div class="wrap split split-media">
+    {%- if about_image %}
+    <div class="split-photo"><img src="{{ about_image }}" alt="{{ about_image_alt }}" sizes="(min-width: 960px) 580px, 100vw"></div>
+    {%- endif %}
+    <div class="prose-tight">
+      <h2 id="h-intro">{{ intro_heading | tokens(site) }}</h2>
+      {{ content | autoButtons | safe }}
+      <p><a class="button button-outline" href="/about/">About {{ site.name }}</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" aria-labelledby="h-tech">
+  <div class="wrap">
+    <div class="section-head section-head-row">
+      <div>
+        <h2 id="h-tech">{{ technologies_heading | tokens(site) }}</h2>
+        <p class="lede">{{ technologies_intro | tokens(site) }}</p>
+      </div>
+      <p><a class="button button-outline" href="/technologies/">All technologies</a></p>
+    </div>
+    <ul class="tile-grid">
+      {%- for t in techs %}
+      <li class="photo-tile">
+        {%- if t.data.image %}<img src="{{ t.data.image }}" alt="" sizes="(min-width: 1100px) 380px, (min-width: 600px) 50vw, 100vw">{% endif %}
+        <div class="tile-body">
+          {%- if t.data.session_time %}<span class="tile-time">{{ t.data.session_time }}</span>{% endif %}
+          <h3><a href="{{ t.url }}">{{ t.data.title | tokens(site) }}</a></h3>
+          {%- if t.data.lede %}<p>{{ t.data.lede | tokens(site) }}</p>{% endif %}
+        </div>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+{%- if testimonials.publish and c.show_testimonials %}
+<section class="section" aria-labelledby="h-quotes">
+  <div class="wrap">
+    <h2 id="h-quotes">What members say</h2>
+    <ul class="quotes">
+      {%- for q in testimonials.items %}{% if q.consent and (not q.location or q.location == c.short_location or q.center == site.slug) %}
+      <li><blockquote><p><strong>{{ q.headline }}</strong></p><p>{{ q.quote | tokens(site) }}</p><footer>{{ q.attribution }}</footer></blockquote></li>
+      {%- endif %}{% endfor %}
+    </ul>
+  </div>
+</section>
+{%- endif %}
+
+<section class="section section-visit" aria-labelledby="h-visit">
+  <div class="wrap visit-card">
+    <div class="visit-main">
+      <h2 id="h-visit">Visit us in {{ c.address.city }}</h2>
+      <address class="visit-address">
+        {{ c.address.street }}{% if c.address.unit %}, {{ c.address.unit }}{% endif %}<br>{{ c.address.city }}, {{ c.address.region }} {{ c.address.postal_code }}
+      </address>
+      <p class="visit-contact"><a href="{{ c.phone | telHref }}">{{ c.phone }}</a><br><a href="mailto:{{ c.email }}">{{ c.email }}</a></p>
+      <p><a class="button" href="/location/">Hours &amp; directions</a>
+        {%- if c.google_business_url %} <a class="button button-outline" href="{{ c.google_business_url }}" rel="noopener">Open in Google Maps</a>{% endif %}</p>
+    </div>
+    {%- if c.hours.length %}
+    <div class="visit-hours">
+      <h3>Hours</h3>
+      <table class="hours hours-large">
+        <caption class="visually-hidden">Opening hours</caption>
+        {%- for h in c.hours %}
+        <tr><th scope="row">{{ h.days }}</th><td>{% if h.closed %}Closed{% else %}{{ h.open }} – {{ h.close }}{% endif %}</td></tr>
+        {%- endfor %}
+      </table>
+      {%- if c.hours_note %}<p class="small muted">{{ c.hours_note }}</p>{% endif %}
+    </div>
+    {%- endif %}
+  </div>
+</section>
+{% include "partials/cta.njk" %}

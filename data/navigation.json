@@ -1,0 +1,88 @@
+{
+  "_help": "Menus for every center site. url can be a page path, \"@booking\" (this center's booking link) or \"@gift_cards\". auto: \"technologies\" lists the technologies this center offers. Labels may use [[tokens]].",
+  "header": [
+    { "label": "About", "url": "/about/" },
+    { "label": "Technologies", "url": "/technologies/", "auto": "technologies" },
+    {
+      "label": "Get Started",
+      "url": "/free-first-visit/",
+      "children": [
+        { "label": "First Visit Free", "url": "/free-first-visit/" },
+        { "label": "Memberships", "url": "/memberships/" },
+        { "label": "Packages", "url": "/packages/" },
+        { "label": "Book Online", "url": "@booking" }
+      ]
+    },
+    { "label": "Blog", "url": "/blog/" },
+    { "label": "Location & Hours", "url": "/location/" }
+  ],
+  "footer": [
+    {
+      "heading": "Get Started",
+      "links": [
+        { "label": "First Visit Free", "url": "/free-first-visit/" },
+        { "label": "Memberships", "url": "/memberships/" },
+        { "label": "Packages", "url": "/packages/" },
+        { "label": "Book Online", "url": "@booking" },
+        { "label": "Gift Cards", "url": "@gift_cards" }
+      ]
+    },
+    {
+      "heading": "Explore",
+      "links": [
+        { "label": "About", "url": "/about/" },
+        { "label": "Technologies", "url": "/technologies/" },
+        { "label": "Blog", "url": "/blog/" },
+        { "label": "FAQ", "url": "/faq/" },
+        { "label": "Contact", "url": "/contact/" }
+      ]
+    },
+    {
+      "heading": "Policies",
+      "links": [
+        { "label": "Privacy Policy", "url": "/privacy-policy/" },
+        { "label": "Terms of Service", "url": "/terms-of-service/" },
+        { "label": "Health Disclaimer", "url": "/health-disclaimer/" },
+        { "label": "Accessibility", "url": "/accessibility-statement/" }
+      ]
+    }
+  ],
+  "source_corporate_site": {
+    "_help": "Navigation of the corporate site as crawled on 2026-12-02, kept for reference and redirect mapping. Not rendered.",
+    "header": [
+      { "label": "About", "url": "/about/" },
+      { "label": "Technologies", "url": "/technologies/", "groups": {
+        "PERFORMANCE": ["/technologies/ai-adaptive-bike/", "/technologies/ai-movement-trainer/", "/technologies/ai-strength-trainer/", "/technologies/powerplate/", "/technologies/metabolic-trainer/"],
+        "RECOVERY": ["/technologies/ammortal/", "/technologies/big-squeeze/", "/technologies/backhug/", "/technologies/cell-amplifier/", "/technologies/cryotherapy/", "/technologies/nanovi/", "/technologies/pemf/", "/technologies/redcharger/"],
+        "COGNITIVE & ANALYSIS": ["/technologies/brain-upgrade-neurofeedback/", "/technologies/cell-health-analysis/"] } },
+      { "label": "Get Started", "children": [
+        { "label": "Take Our Quiz", "url": "/ug-quiz/" },
+        { "label": "Booking", "url": "/booking/" },
+        { "label": "Memberships", "url": "/memberships/" },
+        { "label": "Packages", "url": "/packages/" } ] },
+      { "label": "Blog", "url": "/blog/" },
+      { "label": "Locations", "url": "/locations/", "children": [
+        { "label": "5th Street, Austin, TX", "url": "/5th-street/" },
+        { "label": "Bellevue, WA", "url": "/bellevue/" },
+        { "label": "Boulder, CO", "url": "/boulder/" },
+        { "label": "Coeur d'Alene, ID", "url": "/coeur-dalene/" },
+        { "label": "Lake Nona, Orlando, FL", "url": "/lake-nona-orlando/" },
+        { "label": "Park City, UT", "url": "/park-city/" },
+        { "label": "Riverton, UT", "url": "/riverton/" },
+        { "label": "St. Johns, FL", "url": "/st-johns/" },
+        { "label": "Calgary, AB", "url": "/calgary/" },
+        { "label": "Oakville, ON", "url": "/oakville/" } ] },
+      { "label": "Login", "children": "One Zenoti webstore link per center (see data/centers/*.json member_app_url)" },
+      { "label": "First Time Free", "url": "/intro-offer/" }
+    ],
+    "footer": {
+      "Company": ["/about/", "/blog/", "/careers/", "/press/"],
+      "Technologies": ["/technologies/ai-adaptive-bike/", "/technologies/ai-movement-trainer/", "/technologies/ai-strength-trainer/", "/technologies/ammortal/", "/technologies/big-squeeze/", "/technologies/brain-upgrade-neurofeedback/", "/technologies/cell-amplifier/", "/technologies/cryotherapy/", "/technologies/metabolic-trainer/", "/technologies/powerplate/", "/technologies/pemf/", "/technologies/redcharger/"],
+      "Get Started": ["/ug-quiz/", "/intro-offer/", "/packages/", "/memberships/", "/booking/", "Gift Cards (CAN): upgradelabsca.zenoti.com", "Gift Cards (USA): upgradelabs.zenoti.com"],
+      "Find Us": ["/5th-street/", "/bellevue/", "/boulder/", "/calgary/", "/coeur-dalene/", "/park-city/", "/lake-nona-orlando/", "/oakville/", "/riverton/", "/st-johns/"],
+      "Resources": ["/accessibility-statement/", "/contact/", "/faq/", "/franchise/ (EXCLUDED: franchise sales)", "/privacy-policy/", "/terms-of-service/"],
+      "Newsletter": "HubSpot/CF7 newsletter signup with SMS consent (removed; no replacement by default)",
+      "Social": ["facebook.com/TheUpgradeLabs", "instagram.com/upgradelabs", "twitter.com/theupgradelabs", "youtube.com/channel/UCNMTGffP_MbYk-ozjhaL4lw"]
+    }
+  }
+}

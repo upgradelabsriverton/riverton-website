@@ -1,0 +1,25 @@
+---
+layout: layouts/base.njk
+cta: false
+---
+<article class="page legal">
+  {%- set heroTitle = title | tokens(site) -%}{%- set heroLede = "Effective date: " + ("[[policy_effective_date]]" | tokens(site)) -%}{%- set heroSmall = true -%}{%- set heroNarrow = true -%}
+  {% include "partials/page-hero.njk" %}
+  <div class="wrap narrow prose">
+    {%- if not site.center.legal_reviewed %}<p class="template-note" role="note">Template: have a lawyer review this page before publishing. Every [TO COMPLETE: …] marker must be filled in, in the center file (data/centers/) or in this page.</p>{% endif %}
+    {{ content | autoButtons | safe }}
+    {%- if page.fileSlug == "privacy-policy" %}
+    {#- Written from the tools turned on in My center → Tracking and ads, so it is always current. #}
+    <h2 id="cookies">Cookies, analytics and advertising</h2>
+    {%- if site.tracking.on %}
+    <p>With your permission, this website uses the following tools. They set cookies or similar identifiers in your browser and send information about your visit (pages viewed, buttons clicked, your device and approximate location) to the company named:</p>
+    <ul>
+      {%- for t in site.tracking.tools %}<li><strong>{{ t.name }}</strong>, {{ t.purpose }}.</li>{% endfor %}
+    </ul>
+    <p>{% if site.tracking.consent == "notice" %}These tools load when you visit. You can turn them off{% else %}Nothing loads until you choose Accept. You can change your mind{% endif %} at any time with “Cookie settings” at the bottom of every page. If your browser sends a Global Privacy Control signal, we treat it as a no. Ad companies may use this information to show you our ads on their platforms; their own privacy policies apply.</p>
+    {%- else %}
+    <p>This website does not use analytics or advertising cookies.</p>
+    {%- endif %}
+    {%- endif %}
+  </div>
+</article>
