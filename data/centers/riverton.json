@@ -1,63 +1,65 @@
 {
   "slug": "riverton",
   "brand_mode": "branded",
-  "display_name": "Upgrade Labs Riverton",
   "unbranded_name": "Riverton Recovery & Performance",
   "short_location": "Riverton, UT",
   "tagline": "Your wellness just got an upgrade. Tech-powered recovery, energy and performance built for real life, not wasted time.",
-  "legal_entity": "",
-  "legal_entity_state": "",
-  "legal_address": "",
-  "legal_reviewed": false,
-  "policy_effective_date": "",
   "site_url": "https://riverton.example.com",
-  "address": {
-    "street": "4594 W Patridge Hill Lane",
-    "unit": "Suite B-170",
-    "city": "Riverton",
-    "region": "UT",
-    "postal_code": "84096",
-    "country": "United States",
-    "country_code": "US"
-  },
-  "phone": "(385) 444-2901",
-  "email": "riverton@center.upgradelabs.com",
-  "hours": [
-    {
-      "days": "Monday – Friday",
-      "open": "6:00 AM",
-      "close": "7:00 PM"
-    },
-    {
-      "days": "Saturday",
-      "open": "8:00 AM",
-      "close": "2:00 PM"
-    },
-    {
-      "days": "Sunday",
-      "open": "10:00 AM",
-      "close": "2:00 PM"
-    }
-  ],
-  "hours_note": "",
   "schema_opening_hours": [
     "Mo-Fr 06:00-19:00",
     "Sa 08:00-14:00",
     "Su 10:00-14:00"
   ],
+  "show_testimonials": false,
+  "hidden_posts": [
+    "back-pain-and-fatigue-relief-in-park-city-upgrade-labs-biohacking",
+    "biohacking-park-city-utah",
+    "performance-fat-loss-recovery-park-city-utah",
+    "unlock-longevity-how-red-light-therapy-cryotherapy-lymphatic-support-at-upgrade-labs-park-city-enhance-your-healthspan"
+  ],
+  "unbranded": {
+    "logo": "",
+    "colors": {}
+  },
+  "seo_description": "Recovery and performance center in Riverton, Utah: cryotherapy, red light, compression, PEMF and AI fitness. First visit free.",
+  "parking_notes": "",
+  "display_name": "Upgrade Labs Riverton",
+  "phone": "(385) 444-2901",
+  "email": "hello@upgraderiverton.com",
+  "address": {
+    "country": "United States",
+    "country_code": "US",
+    "street": "4594 W Patridge Hill Lane",
+    "unit": "Suite B-170",
+    "city": "Riverton",
+    "region": "UT",
+    "postal_code": "84096"
+  },
+  "hours": [
+    {
+      "days": "Monday – Friday",
+      "open": "6:00 AM",
+      "close": "7:00 PM",
+      "closed": false
+    },
+    {
+      "days": "Saturday",
+      "open": "8:00 AM",
+      "close": "2:00 PM",
+      "closed": false
+    },
+    {
+      "days": "Sunday",
+      "open": "10:00 AM",
+      "close": "2:00 PM",
+      "closed": false
+    }
+  ],
+  "hours_note": "Holiday hours may vary",
   "booking_url": "https://upgradelabs.zenoti.com/webstoreNew/services/c494ccd6-b08a-40cf-9c15-1cbd0c9d1d3f",
   "free_visit_url": "https://upgradelabs.com/intro-offer/?location=riverton",
   "member_app_url": "https://upgradelabs.zenoti.com/webstoreNew/services/c494ccd6-b08a-40cf-9c15-1cbd0c9d1d3f",
   "gift_card_url": "",
-  "contact_form_action": "https://formspree.io/f/xwlbyqkp",
-  "social": {
-    "facebook": "",
-    "instagram": "https://www.instagram.com/upgradelabsriverton/",
-    "youtube": "",
-    "tiktok": ""
-  },
-  "google_business_url": "https://maps.app.goo.gl/DtAjaQT6QWAiRBJE7",
-  "map_embed_url": "https://www.google.com/maps?q=4594+W+Patridge+Hill+Lane+Suite+B-170+Riverton+UT+84096&output=embed",
   "services_offered": [
     "cell-amplifier",
     "backhug",
@@ -160,16 +162,23 @@
       "buy_url": ""
     }
   ],
-  "show_testimonials": false,
-  "hidden_posts": [
-    "back-pain-and-fatigue-relief-in-park-city-upgrade-labs-biohacking",
-    "biohacking-park-city-utah",
-    "performance-fat-loss-recovery-park-city-utah",
-    "unlock-longevity-how-red-light-therapy-cryotherapy-lymphatic-support-at-upgrade-labs-park-city-enhance-your-healthspan"
-  ],
+  "social": {
+    "facebook": "https://www.facebook.com/UpgradeLabsRiverton",
+    "instagram": "https://www.instagram.com/upgradelabsriverton/",
+    "youtube": "",
+    "tiktok": "https://www.tiktok.com/@upgradelabsriverton"
+  },
+  "google_business_url": "https://maps.app.goo.gl/DtAjaQT6QWAiRBJE7",
+  "map_embed_url": "https://www.google.com/maps?q=4594+W+Patridge+Hill+Lane+Suite+B-170+Riverton+UT+84096&output=embed",
+  "legal_entity": "Biohacked Investment Group, Inc",
+  "legal_entity_state": "?Lawyer review",
+  "legal_address": "?Lawyer review",
+  "policy_effective_date": "? Lawyer review",
+  "legal_reviewed": false,
+  "contact_form_action": "https://formspree.io/f/xwlbyqkp",
   "tracking": {
     "consent": "ask",
-    "google_analytics_id": "",
+    "google_analytics_id": "G-50BHT77TFT",
     "google_tag_manager_id": "",
     "google_ads_id": "",
     "google_ads_conversion_label": "",
@@ -177,11 +186,5 @@
     "tiktok_pixel_id": "",
     "microsoft_uet_id": ""
   },
-  "unbranded": {
-    "logo": "",
-    "colors": {}
-  },
-  "seo_description": "Recovery and performance center in Riverton, Utah: cryotherapy, red light, compression, PEMF and AI fitness. First visit free.",
-  "parking_notes": "",
   "zenoti_center_id": "c494ccd6-b08a-40cf-9c15-1cbd0c9d1d3f"
 }
