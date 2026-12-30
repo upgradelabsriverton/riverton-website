@@ -4,7 +4,7 @@ page_type: legal
 title: Accessibility Statement
 slug: accessibility-statement
 ---
-\[TO COMPLETE: your legal business name\] wants everyone to be able to use this website and visit Upgrade Labs Riverton.
+Biohacked Investment Group, Inc, DBA Upgrade Labs Riverton wants everyone to be able to use this website and visit Upgrade Labs Riverton.
 
 This website aims to meet the Web Content Accessibility Guidelines (WCAG) 2.2, level AA. It uses plain HTML, readable color contrast, text alternatives for images and full keyboard navigation.
 
