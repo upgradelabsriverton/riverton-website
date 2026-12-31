@@ -1,11 +1,10 @@
 ---
-title: Terms of Service
-slug: terms-of-service
 description: Terms for using the Upgrade Labs Riverton website.
 page_type: legal
+title: Terms of Service
+slug: terms-of-service
 ---
-
-These terms govern your use of this website, operated by **[TO COMPLETE: your legal business name]** ("we", "us") for Upgrade Labs Riverton. Membership, package and service terms are in your membership agreement and in our booking system, not on this page.
+These terms govern your use of this website, operated by **Biohacked Investment Group, Inc, DBA** Upgrade Labs Riverton. Membership, package and service terms are in your membership agreement and in our booking system, not on this page.
 
 ## Use of the website
 
@@ -17,7 +16,7 @@ Content is general information about wellness services. It is not medical advice
 
 ## Bookings and payments
 
-Bookings, memberships and purchases are made through our booking provider, [BOOKING PROVIDER NAME], and are subject to its terms and to our membership agreement. [CANCELLATION AND REFUND POLICY OR LINK]
+Bookings, memberships and purchases are made through our booking provider, Crunchy Brain, and are subject to its terms and to our membership agreement. \[CANCELLATION AND REFUND POLICY OR LINK\]
 
 ## Text messages (SMS)
 
@@ -27,11 +26,11 @@ Bookings, memberships and purchases are made through our booking provider, [BOOK
 
 **How often:** message frequency varies.
 
-**Cost:** Msg & data rates may apply.
+**Cost:** Msg &amp; data rates may apply.
 
 **To stop:** reply **STOP** to any message. We will send one message confirming you are unsubscribed, and no more texts after that.
 
-**For help:** reply **HELP**, or contact us at (385) 444-2901 or riverton@center.upgradelabs.com.
+**For help:** reply **HELP**, or contact us at (385) 444-2901 or [hello@upgraderiverton.com](mailto:hello@upgraderiverton.com)
 
 Carriers are not liable for any delayed or undelivered messages.
 
@@ -39,7 +38,7 @@ We handle your mobile number and opt-in as described in our [privacy policy](/pr
 
 ## Intellectual property
 
-The Upgrade Labs name, logo and related marks are used by [TO COMPLETE: your legal business name] under the rights it holds to them. Equipment names are trademarks of their respective owners. Other content on this website belongs to [TO COMPLETE: your legal business name] or its licensors.
+The Upgrade Labs name, logo and related marks are used by Biohacked Investment Group, Inc under the rights it holds to them. Equipment names are trademarks of their respective owners. Other content on this website belongs to Biohacked Investment Group, Inc or its licensors.
 
 ## Third-party links
 
@@ -47,12 +46,12 @@ Links to other websites (booking, maps, social media) are provided for convenien
 
 ## Limitation of liability
 
-[TO BE DRAFTED BY COUNSEL FOR THE GOVERNING STATE OR PROVINCE]
+\[TO BE DRAFTED BY COUNSEL FOR THE GOVERNING STATE OR PROVINCE\]
 
 ## Governing law
 
-These terms are governed by the laws of [TO COMPLETE: state where your company is registered]. [CONFIRM]
+These terms are governed by the laws of \[TO COMPLETE: state where your company is registered\]. \[CONFIRM\]
 
 ## Contact
 
-[TO COMPLETE: your legal business name] · [TO COMPLETE: your legal mailing address] · riverton@center.upgradelabs.com · (385) 444-2901
+Biohacked Investment Group, Inc · 4594 W. Partridge Hill Lane Ste B-170, Riverton, Utah 84096 · [hello@upgraderiverton.com](mailto:hello@upgraderiverton.com) · (385) 444-2901
