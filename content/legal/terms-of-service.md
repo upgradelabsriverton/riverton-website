@@ -4,7 +4,7 @@ page_type: legal
 title: Terms of Service
 slug: terms-of-service
 ---
-These terms govern your use of this website, operated by **Biohacked Investment Group, Inc, DBA** Upgrade Labs Riverton. Membership, package and service terms are in your membership agreement and in our booking system, not on this page.
+These terms govern your use of this website, operated by **Biohacked Investment Group, Inc, DBA** Upgrade Labs Riverton. Membership, package, and service terms are in your membership agreement and in our booking system, not on this page.
 
 ## Use of the website
 
